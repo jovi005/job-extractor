@@ -1,0 +1,27 @@
+Software Engineering Intern – Summer 2027
+Northwind Analytics | Melbourne VIC (Hybrid – 3 days in office)
+
+About us
+Northwind Analytics builds data platforms for retail and logistics companies across Australia and Southeast Asia.
+
+The role
+Join our Platform team for a 12-week paid internship starting 22 November 2027. You'll help build internal tools and APIs, write tests, and ship features to production with support from a mentor.
+
+What you'll do
+- Build and maintain REST APIs using Node.js and TypeScript
+- Work with PostgreSQL databases
+- Write unit tests and take part in code reviews
+- Use Git and GitHub in an agile team
+
+About you
+- Currently studying Computer Science, Software Engineering or similar (penultimate year preferred)
+- Comfortable with at least one programming language (JavaScript, Python or Java)
+- Bonus: experience with cloud (AWS), Docker, or AI/LLM tools
+
+Pay & benefits
+$35 per hour plus superannuation. Free lunch on office days.
+
+Eligibility
+Open to Australian citizens, permanent residents and international students with valid work rights.
+
+Applications close 28 February 2027. Apply now →
