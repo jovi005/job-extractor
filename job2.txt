@@ -1,0 +1,24 @@
+🚀 We're hiring! AI Engineering Intern (Remote)
+
+Company: Kopi Data Labs
+Based in Jakarta, Indonesia — fully remote within Indonesia
+
+Kopi Data Labs helps small businesses use AI chatbots on WhatsApp. We're looking for an intern to help us build and test LLM-powered features.
+
+Responsibilities:
+• Build prompt pipelines and test outputs from large language models
+• Write small Python services and REST APIs (FastAPI)
+• Help evaluate chatbot accuracy in Bahasa Indonesia and English
+
+Requirements:
+• Currently enrolled in Computer Science, Information Systems or a related degree
+• Good Python skills; basic Git
+• Interest in AI / NLP
+• Nice to have: experience with vector databases or LangChain
+
+Duration: 3 months, flexible start date
+Allowance: Rp 4.000.000 / month
+
+Note: This role is only open to Indonesian citizens.
+
+Applications are reviewed on a rolling basis — apply early!
