@@ -4,6 +4,22 @@ import os
 from dotenv import load_dotenv
 from google import genai
 
+CSV_FILE = "jobs.csv"
+fields = ["company", "role", "location", "work_type", "paid", "pay", "deadline", "skills"]
+
+def already_saved(job):
+    if not os.path.exists(CSV_FILE):
+        return False                     # no file yet, so nothing saved
+
+    company = (job.get("company") or "").strip().lower()
+    role = (job.get("role") or "").strip().lower()
+
+    with open(CSV_FILE, newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if row["company"].strip().lower() == company and row["role"].strip().lower() == role:
+                return True              # found a match
+    return False
+
 load_dotenv()
 client = genai.Client()
 
@@ -29,17 +45,16 @@ job = json.loads(response.text)
 print(json.dumps(job, indent=2))
 print("Company:", job["company"])
 
-CSV_FILE = "jobs.csv"
-fields = ["company", "role", "location", "work_type", "paid", "pay", "deadline", "skills"]
+if already_saved(job):
+    print(f"(Oops!) Already saved: {job.get('company')} – {job.get('role')}. Skipping.")
+else:
+    file_exists = os.path.exists(CSV_FILE)
+    with open(CSV_FILE, "a", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=fields)
+        if not file_exists:
+            writer.writeheader()
+        row = {field: job.get(field) for field in fields}
+        row["skills"] = ", ".join(job.get("skills") or [])
+        writer.writerow(row)
+    print(f"✅ Saved to {CSV_FILE}")
 
-file_exists = os.path.exists(CSV_FILE)
-
-with open(CSV_FILE, "a", newline="", encoding="utf-8") as f:
-    writer = csv.DictWriter(f, fieldnames=fields)
-    if not file_exists:
-        writer.writeheader()             # column titles, only the first time
-    row = {field: job.get(field) for field in fields}
-    row["skills"] = ", ".join(job.get("skills") or [])   # list → one text cell
-    writer.writerow(row)
-
-print(f"✅ Saved to {CSV_FILE}")
