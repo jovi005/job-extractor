@@ -6,7 +6,8 @@ from dotenv import load_dotenv
 from google import genai
 
 CSV_FILE = "jobs.csv"
-fields = ["company", "role", "location", "work_type", "paid", "pay", "deadline", "skills"]
+fields = ["company", "role", "location", "work_type", "paid", "pay",
+          "deadline", "eligibility", "required_skills", "nice_to_have"]
 
 def already_saved(job):
     if not os.path.exists(CSV_FILE):
@@ -39,8 +40,20 @@ with open(job_file, encoding="utf-8") as f:
 
 prompt = f"""
 Extract these fields from the job ad below. Reply with JSON only.
-Fields: company, role, location, work_type, skills (list), paid (true/false),
-pay, deadline (YYYY-MM-DD or null).
+Fields:
+- company
+- role
+- location
+- work_type (On-site, Hybrid, Remote, or null)
+- required_skills (list of technical skills that are required)
+- nice_to_have (list of technical skills listed as bonus/preferred)
+- paid (true/false)
+- pay
+- deadline (YYYY-MM-DD or null)
+- eligibility (who can apply, e.g. "Australian citizens/PR only",
+  "International students OK", "Indonesian citizens only", or null)
+
+Only include technical skills, not spoken languages.
 
 Job ad:
 {job_text}
@@ -65,7 +78,8 @@ else:
         if not file_exists:
             writer.writeheader()
         row = {field: job.get(field) for field in fields}
-        row["skills"] = ", ".join(job.get("skills") or [])
+        row["required_skills"] = ", ".join(job.get("required_skills") or [])
+        row["nice_to_have"] = ", ".join(job.get("nice_to_have") or [])
         writer.writerow(row)
     print(f"✅ Saved to {CSV_FILE}")
 
