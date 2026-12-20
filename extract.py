@@ -1,4 +1,6 @@
 import json
+import csv
+import os
 from dotenv import load_dotenv
 from google import genai
 
@@ -26,3 +28,18 @@ response = client.models.generate_content(
 job = json.loads(response.text)
 print(json.dumps(job, indent=2))
 print("Company:", job["company"])
+
+CSV_FILE = "jobs.csv"
+fields = ["company", "role", "location", "work_type", "paid", "pay", "deadline", "skills"]
+
+file_exists = os.path.exists(CSV_FILE)
+
+with open(CSV_FILE, "a", newline="", encoding="utf-8") as f:
+    writer = csv.DictWriter(f, fieldnames=fields)
+    if not file_exists:
+        writer.writeheader()             # column titles, only the first time
+    row = {field: job.get(field) for field in fields}
+    row["skills"] = ", ".join(job.get("skills") or [])   # list → one text cell
+    writer.writerow(row)
+
+print(f"✅ Saved to {CSV_FILE}")
