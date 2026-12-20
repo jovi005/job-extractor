@@ -1,6 +1,7 @@
 import json
 import csv
 import os
+import sys
 from dotenv import load_dotenv
 from google import genai
 
@@ -23,7 +24,17 @@ def already_saved(job):
 load_dotenv()
 client = genai.Client()
 
-with open("job.txt", encoding="utf-8") as f:
+if len(sys.argv) != 2:
+    print("Usage: python extract.py <job_file.txt>")
+    sys.exit(1)
+
+job_file = sys.argv[1]
+
+if not os.path.exists(job_file):
+    print(f"❌ File not found: {job_file}")
+    sys.exit(1)
+
+with open(job_file, encoding="utf-8") as f:
     job_text = f.read()
 
 prompt = f"""
